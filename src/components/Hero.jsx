@@ -9,7 +9,7 @@ const Hero = () => {
           muted 
           loop 
           playsInline
-          className="w-full h-full object-cover grayscale opacity-70"
+          className="w-full h-full object-cover opacity-70"
           src="https://player.vimeo.com/progressive_redirect/playback/792718372/rendition/1080p/file.mp4?loc=external&log_user=0&signature=978abf9e4b33e3e143901fbcbf68e159d90d5eeb95ed25f8378d341514009cf8"
         />
       </div>

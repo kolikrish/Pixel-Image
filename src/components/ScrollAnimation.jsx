@@ -3,6 +3,7 @@
 import React, { useEffect, useRef } from "react";
 import gsap from "gsap";
 import Lenis from "lenis";
+import Image from "next/image";
 
 const PROJECTS = [
     { name: "Fieldnotes", year: 2020, img: "/images/img1.jpg" },
@@ -198,9 +199,6 @@ export default function ScrollAnimation() {
             `}</style>
 
             <div className="scroll-animation-container">
-                <section className="intro">
-                    <p>Scroll Down</p>
-                </section>
 
                 <section ref={sectionRef} className="projects-section">
                     {rowsData.map((rowProjects, rowIndex) => (
@@ -214,7 +212,13 @@ export default function ScrollAnimation() {
                             {rowProjects.map((project, colIndex) => (
                                 <div key={colIndex} className="project">
                                     <div className="project-img">
-                                        <img src={project.img} alt={project.name} />
+                                        <Image
+                                            src={project.img}
+                                            alt={project.name}
+                                            width={700}
+                                            height={500}
+                                            style={{ width: "100%", height: "100%", objectFit: "cover" }}
+                                        />
                                     </div>
                                     <div className="project-info">
                                         <p>{project.name}</p>
@@ -225,6 +229,7 @@ export default function ScrollAnimation() {
                         </div>
                     ))}
                 </section>
+          
 
                 <section className="outro">
                     <p>The End</p>
