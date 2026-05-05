@@ -1,6 +1,5 @@
 "use client"
 
-
 import React, { useEffect, useRef, Children, cloneElement, isValidElement } from 'react'
 import gsap from 'gsap'
 import { ScrollTrigger } from 'gsap/ScrollTrigger'
@@ -22,24 +21,29 @@ const PixelImage = ({
   const containerRef = useRef(null)
   const canvasRef = useRef(null)
   const stateRef = useRef({ pxIndex: 0, imgRatio: 1, img: null })
+  const triggersRef = useRef([])
+  
+  // Find the image source from children
+  let foundSrc = null;
+  Children.forEach(children, (child) => {
+    if (isValidElement(child) && child.props && child.props.src) {
+      foundSrc = typeof child.props.src === 'string' ? child.props.src : child.props.src?.src;
+    }
+  });
 
   useEffect(()=>{
+    if (!foundSrc) return;
 
     const container = containerRef.current
     const canvas = canvasRef.current
     const ctx = canvas.getContext('2d')
-    const hiddenImg = container.querySelector('img[data-pixel-src]')
     const state = stateRef.current
 
-    if (!hiddenImg) return
-
-    const img = new Image()
-    img.crossOrigin = 'anonymous'
-    img.src = hiddenImg.getAttribute('data-pixel-src') || hiddenImg.src
-    state.img = img
-
     const render = () => {
+      if (!state.img) return
       const { offsetWidth: cw, offsetHeight: ch } = container
+      if (cw === 0 || ch === 0) return;
+      
       canvas.width = cw
       canvas.height = ch
 
@@ -57,8 +61,17 @@ const PixelImage = ({
       const size = pxSteps[state.pxIndex] * .01
       ctx.imageSmoothingEnabled = size === 1
       ctx.clearRect(0, 0, cw, ch)
-      ctx.drawImage(img, 0, 0, w * size, h * size)
-      ctx.drawImage(canvas, 0, 0, w * size, h * size, newX, newY, newWidth, newHeight)
+      
+      // Draw to a smaller buffer first for pixelation
+      const tempCanvas = document.createElement('canvas');
+      tempCanvas.width = w * size;
+      tempCanvas.height = h * size;
+      const tempCtx = tempCanvas.getContext('2d');
+      tempCtx.imageSmoothingEnabled = false;
+      tempCtx.drawImage(state.img, 0, 0, tempCanvas.width, tempCanvas.height);
+      
+      // Draw back to main canvas
+      ctx.drawImage(tempCanvas, 0, 0, tempCanvas.width, tempCanvas.height, newX, newY, newWidth, newHeight);
     }
 
     const animatePixels = ()=>{
@@ -73,44 +86,58 @@ const PixelImage = ({
       }
     }
 
+    const img = new Image()
+    img.crossOrigin = 'anonymous'
+    
     img.onload = ()=>{
       state.imgRatio = img.width / img.height
+      state.img = img
       render()
 
       window.addEventListener('resize', render)
 
-      ScrollTrigger.create({
+      const t1 = ScrollTrigger.create({
         trigger: container,
         start: triggerStart,
         onEnter: animatePixels,
         once: true,
       })
       
-      ScrollTrigger.create({
+      const t2 = ScrollTrigger.create({
         trigger: container,
         start: "top bottom",
-        onEnter: ()=> gsap.set(container, { opacity: 1 }),
+        onEnter: ()=> gsap.to(container, { opacity: 1, duration: 0.5 }),
+        onUpdate: (self) => {
+          if (self.isActive && container.style.opacity === "0") {
+             gsap.set(container, { opacity: 1 });
+          }
+        },
         once: true,
       })
+      
+      triggersRef.current = [t1, t2];
     }
+
+    img.src = foundSrc;
 
     return () => {
       window.removeEventListener('resize', render)
-      ScrollTrigger.getAll().forEach((t) => t.kill())
+      triggersRef.current.forEach(t => t.kill())
     }
 
-  }, [pxSteps, triggerStart, speed, initialDelay])
+  }, [foundSrc, pxSteps, triggerStart, speed, initialDelay])
 
 
   const wrappedChildren = Children.map(children, (child)=>{
-    if (isValidElement(child) && (child.type === 'img' || child.type?.displayName === 'Image' || child.type?.name === 'Image')){
+    if (!isValidElement(child)) return child;
+
+    if (child.props && child.props.src) {
       return cloneElement(child, {
-        'data-pixel-src': child.props.src,
         style: { ...child.props.style, position: 'absolute', opacity: 0, pointerEvents: 'none' },
       })
     }
+    return child;
   })
-
 
 
   return (

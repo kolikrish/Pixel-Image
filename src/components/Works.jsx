@@ -28,6 +28,11 @@ const Works = () => {
         },
     ]
 
+    // Next.js Image requires width and height for static images,
+    // and should use correct src (public/ path is root).
+    // Use priority for above-the-fold images if needed.
+    // You may adjust width/height as per your designs.
+
     return (
         <section className='w-full px-[5vw] py-[10vw] bg-white text-black font-sans'>
             <div className='flex justify-between items-end mb-[8vw] border-b border-black/10 pb-[2vw]'>
@@ -52,7 +57,15 @@ const Works = () => {
                             pxSteps={[2, 4, 8, 12, 100]}
                             speed={70}
                         >
-                            <Image src="/works/architecture.jpg" alt="work" className="w-full h-full object-cover" />
+                            <Image 
+                                src={projectData[0].image}
+                                alt={projectData[0].title}
+                                className="w-full h-full object-cover" 
+                                width={1200}
+                                height={1000}
+                                sizes="(max-width: 1000px) 100vw, 60vw"
+                                priority
+                            />
                         </PixelImage>
                         <div className='mt-5 flex justify-between items-start font-mono text-[.9vw] uppercase tracking-tighter'>
                             <p>01 — {projectData[0].title}</p>
@@ -65,7 +78,15 @@ const Works = () => {
                             pxSteps={[3, 6, 10, 15, 100]}
                             speed={90}
                         >
-                            <Image src="/works/urban.jpg" alt="work" className="w-full h-full object-cover" />
+                            <Image 
+                                src={projectData[1].image} 
+                                alt={projectData[1].title} 
+                                className="w-full h-full object-cover" 
+                                width={900}
+                                height={700}
+                                sizes="(max-width: 1000px) 100vw, 40vw"
+                                priority
+                            />
                         </PixelImage>
                         <div className='mt-5 flex justify-between items-start font-mono text-[.9vw] uppercase tracking-tighter'>
                             <p>02 — {projectData[1].title}</p>
@@ -81,7 +102,15 @@ const Works = () => {
                             className='h-[28vw] w-full rounded-sm'
                             pxSteps={[2, 5, 8, 12, 100]}
                         >
-                            <Image src="/works/abstract.jpg" alt="work" className="w-full h-full object-cover" />
+                            <Image 
+                                src={projectData[2].image} 
+                                alt={projectData[2].title} 
+                                className="w-full h-full object-cover" 
+                                width={900}
+                                height={800}
+                                sizes="(max-width: 1000px) 100vw, 35vw"
+                                priority
+                            />
                         </PixelImage>
                         <div className='mt-5 flex justify-between items-start font-mono text-[.9vw] uppercase tracking-tighter'>
                             <p>03 — {projectData[2].title}</p>
@@ -94,7 +123,15 @@ const Works = () => {
                             pxSteps={[2, 6, 12, 20, 100]}
                             speed={60}
                         >
-                            <Image src="/works/light-shadow.jpg" alt="work" className="w-full h-full object-cover" />
+                            <Image 
+                                src={projectData[3].image} 
+                                alt={projectData[3].title} 
+                                className="w-full h-full object-cover" 
+                                width={900}
+                                height={900}
+                                sizes="(max-width: 1000px) 100vw, 35vw"
+                                priority
+                            />
                         </PixelImage>
                         <div className='mt-5 flex justify-between items-start font-mono text-[.9vw] uppercase tracking-tighter'>
                             <p>04 — {projectData[3].title}</p>
