@@ -96,7 +96,7 @@ const Works = () => {
                 </div>
 
                 {/* PROJECT 03 & 04 */}
-                <div className='flex w-full justify-between items-start mb-[12vw] gap-[4vw] px-[4vw]'>
+                <div className='flex w-full justify-between items-start mb-[2vw] gap-[4vw] px-[4vw]'>
                     <div className='w-5/12 mt-[4vw]'>
                         <PixelImage 
                             className='h-[28vw] w-full rounded-sm'
