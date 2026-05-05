@@ -5,11 +5,9 @@ import React, { useEffect, useRef, Children, cloneElement, isValidElement } from
 import gsap from 'gsap'
 import { ScrollTrigger } from 'gsap/ScrollTrigger'
 
-gsap.registerPlugin(ScrollTrigger)
-
+gsap.registerPlugin(ScrollTrigger);
 
 const DEFAULT_PX_STEPS = [2, 5, 6, 8, 100]
-
 
 const PixelImage = ({
   children,

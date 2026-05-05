@@ -2,6 +2,7 @@
 
 import React from 'react'
 import PixelImage from './PixelImage'
+import Image from 'next/image'
 
 const Works = () => {
     const projectData = [
@@ -51,7 +52,7 @@ const Works = () => {
                             pxSteps={[2, 4, 8, 12, 100]}
                             speed={70}
                         >
-                            <img src="/works/architecture.jpg" alt="work" className="w-full h-full object-cover" />
+                            <Image src="/works/architecture.jpg" alt="work" className="w-full h-full object-cover" />
                         </PixelImage>
                         <div className='mt-5 flex justify-between items-start font-mono text-[.9vw] uppercase tracking-tighter'>
                             <p>01 — {projectData[0].title}</p>
@@ -64,7 +65,7 @@ const Works = () => {
                             pxSteps={[3, 6, 10, 15, 100]}
                             speed={90}
                         >
-                            <img src="/works/urban.jpg" alt="work" className="w-full h-full object-cover" />
+                            <Image src="/works/urban.jpg" alt="work" className="w-full h-full object-cover" />
                         </PixelImage>
                         <div className='mt-5 flex justify-between items-start font-mono text-[.9vw] uppercase tracking-tighter'>
                             <p>02 — {projectData[1].title}</p>
@@ -80,7 +81,7 @@ const Works = () => {
                             className='h-[28vw] w-full rounded-sm'
                             pxSteps={[2, 5, 8, 12, 100]}
                         >
-                            <img src="/works/abstract.jpg" alt="work" className="w-full h-full object-cover" />
+                            <Image src="/works/abstract.jpg" alt="work" className="w-full h-full object-cover" />
                         </PixelImage>
                         <div className='mt-5 flex justify-between items-start font-mono text-[.9vw] uppercase tracking-tighter'>
                             <p>03 — {projectData[2].title}</p>
@@ -93,7 +94,7 @@ const Works = () => {
                             pxSteps={[2, 6, 12, 20, 100]}
                             speed={60}
                         >
-                            <img src="/works/light-shadow.jpg" alt="work" className="w-full h-full object-cover" />
+                            <Image src="/works/light-shadow.jpg" alt="work" className="w-full h-full object-cover" />
                         </PixelImage>
                         <div className='mt-5 flex justify-between items-start font-mono text-[.9vw] uppercase tracking-tighter'>
                             <p>04 — {projectData[3].title}</p>
@@ -102,15 +103,6 @@ const Works = () => {
                     </div>
                 </div>
             </div>
-
-            <footer className='border-t border-black/10 pt-[5vw] mt-[5vw] flex justify-between text-[.9vw] font-mono uppercase text-black/40'>
-                <p>© 2024 Pixel Image™ — All Rights Reserved</p>
-                <div className='flex gap-[2vw]'>
-                    <span>Twitter</span>
-                    <span>Instragram</span>
-                    <span>LinkedIn</span>
-                </div>
-            </footer>
         </section>
     )
 }
