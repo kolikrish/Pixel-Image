@@ -5,12 +5,14 @@ import LenisSmoothScroll from "@/components/SmoothScroll/Lenis";
 const dmSans = DM_Sans({
   variable: "--font-dm-sans",
   subsets: ["latin"],
+  display: "swap",
 });
 
 const playfair = Playfair_Display({
   variable: "--font-playfair",
   subsets: ["latin"],
   weight: ["400", "500", "600", "700"],
+  display: "swap",
 });
 
 export const metadata = {
@@ -20,12 +22,11 @@ export const metadata = {
 
 export default function RootLayout({ children }) {
   return (
-    <html
-      lang="en"
-      className={`${dmSans.variable} ${playfair.variable} h-full antialiased`}
-    >
-      <LenisSmoothScroll />
-      <body className="min-h-full flex flex-col font-sans">{children}</body>
+    <html lang="en" suppressHydrationWarning className={`${dmSans.variable} ${playfair.variable} h-full antialiased`}>
+      <body className="min-h-full flex flex-col font-sans">
+        <LenisSmoothScroll />
+        {children}
+      </body>
     </html>
   );
 }
