@@ -1,6 +1,8 @@
 import { DM_Sans, Playfair_Display } from "next/font/google";
 import "./globals.css";
 import LenisSmoothScroll from "@/components/SmoothScroll/Lenis";
+import TransitionOverlay from "@/components/TransitionOverlay";
+import { TransitionProvider } from "@/context/TransitionContext";
 
 const dmSans = DM_Sans({
   variable: "--font-dm-sans",
@@ -24,8 +26,11 @@ export default function RootLayout({ children }) {
   return (
     <html lang="en" suppressHydrationWarning className={`${dmSans.variable} ${playfair.variable} h-full antialiased`}>
       <body suppressHydrationWarning className="min-h-full flex flex-col font-sans">
-        <LenisSmoothScroll />
-        {children}
+        <TransitionProvider>
+          <LenisSmoothScroll />
+          {children}
+          <TransitionOverlay />
+        </TransitionProvider>
       </body>
     </html>
   );
