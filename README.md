@@ -1,45 +1,83 @@
-# PIXEL IMAGE — VOL. 01 
-> A high-performance cinematic pixelation engine designed to elevate the digital reveal. 
+# Pixel Image
 
----
+Pixel Image is a cinematic portfolio site built with Next.js. It combines a full-screen landing animation, video-led hero section, pixelated image reveals, smooth scrolling, and animated route transitions for a digital design agency concept.
 
-## 01 — THE VISION
-We believe that the way an image enters the viewport should be as compelling as the image itself. **Pixel Image** is not just a component; it is a catalyst for visual storytelling. By blending technical precision with fluid motion, we transform static media into a dynamic journey of discovery.
+## Overview
 
-## 02 — THE CRAFT
-Built on the principles of sophisticated minimalism, this engine leverages the power of **GSAP** and **HTML5 Canvas** to create a seamless transition from abstract geometry to high-definition clarity.
+The site is designed around bold monochrome layouts, large editorial typography, motion-heavy image treatment, and compact project pages. It currently includes:
 
-*   **Adaptive Fidelity** — Intelligent pixel scaling that responds to scroll triggers.
-*   **Cinematic Reveal** — Smooth, frame-by-frame interpolation for a refined user experience.
-*   **Design-First** — Tailwind CSS integration for effortless layout control.
+- Home page with landing animation, selected works, and scroll-based image rows
+- Agency page with a dark studio-style landing layout
+- Works page with an image-led project index
+- Canvas pixel reveal component for project imagery
+- GSAP animations and Lenis smooth scrolling
+- Animated route overlay for internal navigation
 
-## 03 — SELECTED WORKS
-The engine in action, showcasing a curated perspective on digital motion:
+## Tech Stack
 
-*   **Architecture Study** — A study in form and shadow.
-*   **Urban Landscapes** — Capturing the rhythm of the city.
-*   **Nature's Canvas** — The organic meets the digital.
+- Next.js 16
+- React 19
+- Tailwind CSS 4
+- GSAP
+- Lenis
+- SplitType
 
-## 04 — FOUNDATION
-To integrate the experience into your environment:
+## Project Structure
 
-### Installation
+```txt
+src/app
+  page.js              Home page
+  agency/page.jsx      Agency landing page
+  works/page.jsx       Works landing page
+  layout.js            Root layout and global providers
+  globals.css          Global styles and shared button/transition styles
+
+src/components
+  Hero.jsx             Video hero section
+  LandingAnimation.jsx Intro image animation
+  Works.jsx            Selected works section
+  PixelImage.jsx       Canvas-based pixel reveal image wrapper
+  ScrollAnimation.jsx  Scroll-driven image rows
+  TransitionOverlay.jsx Route transition overlay
+  AnimatedLink.jsx     Navigation link with transition trigger
+```
+
+## Getting Started
+
+Install dependencies:
+
 ```bash
-npm install gsap
+npm install
 ```
 
-### Quick Start
-```javascript
-import PixelImage from '@/components/PixelImage'
+Run the development server:
 
-<PixelImage className="h-[32vw] w-full">
-    <img src="/works/architecture.jpg" alt="work" />
-</PixelImage>
+```bash
+npm run dev
 ```
 
-## 05 — THE AGENCY
-This project was inspired by the visionary work of **Locomotive**, an award-winning creative agency based in Montreal. We aim to carry that same spirit of excellence into every pixel.
+Open `http://localhost:3000` in your browser.
 
----
+Build for production:
 
-*Handcrafted for those who value the art of the reveal.*
+```bash
+npm run build
+```
+
+Start the production server:
+
+```bash
+npm run start
+```
+
+## Notes
+
+The dev script uses webpack:
+
+```json
+"dev": "next dev --webpack"
+```
+
+This avoids a Turbopack dev-server panic seen in this project while keeping production builds on the standard Next.js build path.
+
+Images live in `public/works` and `public/images`. New visual sections should reuse the same image-led, high-contrast style so the site feels consistent across routes.
