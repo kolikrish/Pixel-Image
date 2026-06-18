@@ -1,3 +1,5 @@
+
+
 @import "tailwindcss";
 
 :root {
@@ -5,12 +7,12 @@
   --foreground: #171717;
 }
 
-@theme inline {
+/* @theme inline {
   --color-background: var(--background);
   --color-foreground: var(--foreground);
   --font-sans: var(--font-dm-sans);
   --font-playfair: var(--font-playfair);
-}
+} */
 
 /* @media (prefers-color-scheme: dark) {
   :root {
@@ -161,3 +163,11 @@ button {
   transform: scale(1);
 }
 
+.line-mask {
+  overflow: hidden;
+}
+
+.line {
+  position: relative;
+  will-change: transform;
+}
