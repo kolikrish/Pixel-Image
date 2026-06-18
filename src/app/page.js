@@ -8,7 +8,7 @@ const page = () => {
   return (
     <>
       <LandingAnimation />
-      <Hero />
+      {/* <Hero /> */}
       <Works />
       <ScrollAnimation />
     </>

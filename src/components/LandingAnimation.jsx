@@ -6,6 +6,7 @@ import CustomEase from "gsap/CustomEase";
 import SplitType from "split-type";
 
 import Image from "next/image";
+import Hero from "./Hero";
 
 gsap.registerPlugin(CustomEase);
 
@@ -131,7 +132,7 @@ const LandingAnimation = () => {
     tl.to(
       ".hero-img",
       {
-        scale: 1,
+        scale:1,
         x: 0,
         rotation: 0,
         borderRadius: 0,
@@ -194,30 +195,8 @@ const LandingAnimation = () => {
       <div className="preloader-overlay fixed top-0 w-full h-screen bg-[#0f0f0f] z-10">
         <div className="preloader absolute top-0 w-full h-2 bg-white scale-x-0 origin-left"/></div>
 
-      {/* Navbar */}
-      <nav className="fixed top-0 w-full p-8 flex justify-between items-start z-2">
-        <div>
-          <a href="#" className="text-white no-underline block">Foundry & Form
-            <br />
-            Industrial Design Consultancy
-          </a>
-        </div>
-
-        <div className="flex gap-16 max-[1000px]:flex-col max-[1000px]:items-end max-[1000px]:gap-0">
-          <a href="#" className="text-white">
-            Work
-          </a>
-          <a href="#" className="text-white">
-            Catalogue
-          </a>
-          <a href="#" className="text-white">
-            About
-          </a>
-        </div>
-      </nav>
-
       {/* Hero */}
-      <section className="relative w-full h-screen overflow-hidden">
+      <section className="landing-animation relative w-full h-screen overflow-hidden">
         {images.map((img, index) => (
           <div key={index}
             className={`intro-img absolute inset-0 overflow-hidden ${
@@ -230,32 +209,10 @@ const LandingAnimation = () => {
               alt={`Industrial Design ${index + 1}`}
               className="w-full h-full object-cover"
             />
+
+            <Hero />
           </div>
         ))}
-
-        <div className="absolute inset-0 h-screen px-8 pt-[15svh] pb-[15svh] flex flex-col justify-between z-2 max-[1000px]:pb-8">
-          <div className="hero-header w-[60%] max-[1000px]:w-full">
-            <h1
-              className="text-white text-5xl font-normal leading-[1.1]">
-              We design objects that carry the weight
-              of their own conviction, where every
-              curve and joint exists not for beauty
-              but because the material demanded it.
-            </h1>
-          </div>
-
-          <div className="hero-social text-white">
-            <p>Say Hello</p>
-
-            <a href="mailto:info@foundryandform.com" className="block">
-              info@foundryandform.com
-            </a>
-
-            <a href="#" className="block">
-              View Enquiries
-            </a>
-          </div>
-        </div>
       </section>
     </>
   );
