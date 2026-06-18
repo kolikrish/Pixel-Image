@@ -1,6 +1,7 @@
 /* eslint-disable*/
 
 import React from 'react'
+import AnimatedLink from './AnimatedLink';
 
 const Hero = () => {
   return (
@@ -19,15 +20,16 @@ const Hero = () => {
       <nav className="absolute top-0 left-0 w-full p-[3vw] flex justify-between items-center text-[.9vw] tracking-wider uppercase z-20 font-mono">
         <div className="font-bold text-[1.2vw]">PIXEL IMAGE™</div>
         <div className="flex gap-[2vw]">
-          <span>Work</span>
-          <span>Agency</span>
-          <span>Vision</span>
-          <span>Contact</span>
-        </div>
-        {/* <div className="px-[1.5vw] py-[.6vw] border border-white/30 rounded-full hover:bg-white hover:text-black transition-colors duration-500 cursor-pointer">
-          Let's talk
-        </div> */}
+          {/* <span>Work</span> */}
+          <AnimatedLink href="/works">
+            works
+          </AnimatedLink>
 
+          <AnimatedLink href="/agency">
+             agency
+          </AnimatedLink>
+  
+        </div>
         
         <button className="button button-item">
           <span className="button-bg">

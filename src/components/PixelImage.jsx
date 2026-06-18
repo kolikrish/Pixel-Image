@@ -64,9 +64,10 @@ const PixelImage = ({
       
       // Draw to a smaller buffer first for pixelation
       const tempCanvas = document.createElement('canvas');
-      tempCanvas.width = w * size;
-      tempCanvas.height = h * size;
+      tempCanvas.width = Math.max(1, Math.round(w * size));
+      tempCanvas.height = Math.max(1, Math.round(h * size));
       const tempCtx = tempCanvas.getContext('2d');
+      if (!tempCtx) return;
       tempCtx.imageSmoothingEnabled = false;
       tempCtx.drawImage(state.img, 0, 0, tempCanvas.width, tempCanvas.height);
       

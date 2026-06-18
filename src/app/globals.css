@@ -156,3 +156,31 @@ button {
   position: relative;
   will-change: transform;
 }
+
+
+.transition-overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 9999;
+  pointer-events: none;
+  overflow: hidden;
+}
+
+.dissolve-grid {
+  position: relative;
+  width: 100%;
+  height: 100%;
+}
+
+.dissolve-cell {
+  position: absolute;
+  background: #ff6426;
+  color: #000;
+  font-family: "DM Mono", monospace;
+  font-weight: 500;
+  line-height: 1;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+}

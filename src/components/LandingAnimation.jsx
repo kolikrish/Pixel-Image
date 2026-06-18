@@ -59,14 +59,18 @@ const LandingAnimation = () => {
       }
     );
 
-    split.lines.forEach((line) => {
+    const lines = split.lines ?? [];
+
+    lines.forEach((line) => {
       const mask = document.createElement("div");
       mask.classList.add("line-mask");
       line.parentNode.insertBefore(mask, line);
       mask.appendChild(line);
     });
 
-    gsap.set(".line", { y: "125%" });
+    if (lines.length) {
+      gsap.set(lines, { y: "125%" });
+    }
 
     const tl = gsap.timeline({ delay: 1 });
 
@@ -142,38 +146,48 @@ const LandingAnimation = () => {
       "<"
     );
 
-    tl.to(
-      "nav .line",
-      {
-        y: "0%",
-        duration: 1,
-        stagger: 0.1,
-        ease: "power3.out",
-      },
-      "<1"
-    );
+    const navLines = gsap.utils.toArray("nav .line");
+    const heroHeaderLines = gsap.utils.toArray(".hero-header .line");
+    const heroSocialLines = gsap.utils.toArray(".hero-social .line");
 
-    tl.to(
-      ".hero-header .line",
-      {
-        y: "0%",
-        duration: 1,
-        stagger: 0.1,
-        ease: "power3.out",
-      },
-      "<"
-    );
+    if (navLines.length) {
+      tl.to(
+        navLines,
+        {
+          y: "0%",
+          duration: 1,
+          stagger: 0.1,
+          ease: "power3.out",
+        },
+        "<1"
+      );
+    }
 
-    tl.to(
-      ".hero-social .line",
-      {
-        y: "0%",
-        duration: 1,
-        stagger: 0.1,
-        ease: "power3.out",
-      },
-      "<0.25"
-    );
+    if (heroHeaderLines.length) {
+      tl.to(
+        heroHeaderLines,
+        {
+          y: "0%",
+          duration: 1,
+          stagger: 0.1,
+          ease: "power3.out",
+        },
+        "<"
+      );
+    }
+
+    if (heroSocialLines.length) {
+      tl.to(
+        heroSocialLines,
+        {
+          y: "0%",
+          duration: 1,
+          stagger: 0.1,
+          ease: "power3.out",
+        },
+        "<0.25"
+      );
+    }
 
     return () => {
       split.revert();
@@ -201,14 +215,12 @@ const LandingAnimation = () => {
           <div key={index}
             className={`intro-img absolute inset-0 overflow-hidden ${
               index === 2 ? "hero-img" : ""
-            }`}
-          >
-            <Image
-              src={img}
-              fill
+            }`}>
+
+            <Image src={img} fill
               alt={`Industrial Design ${index + 1}`}
-              className="w-full h-full object-cover"
-            />
+              sizes="100vw"
+              className="w-full h-full object-cover"/>
 
             <Hero />
           </div>
