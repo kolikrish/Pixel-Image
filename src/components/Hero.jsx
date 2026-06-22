@@ -19,7 +19,7 @@ const Hero = () => {
 
       <nav className="absolute top-0 left-0 w-full p-[3vw] flex justify-between items-center text-[.9vw] tracking-wider uppercase z-20 font-mono">
         <div className="font-bold text-[1.2vw]">PIXEL IMAGE™</div>
-        <div className="flex gap-[2vw]">
+        <div className="flex gap-[2vw] cursor-pointer">
           {/* <span>Work</span> */}
           <AnimatedLink href="/works">
             works

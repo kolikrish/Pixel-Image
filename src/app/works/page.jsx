@@ -1,3 +1,4 @@
+import AnimatedLink from "@/components/AnimatedLink";
 import Image from "next/image";
 import Link from "next/link";
 
@@ -18,9 +19,15 @@ export default function WorksPage() {
           <Link href="/" className="font-bold text-black">
             PIXEL IMAGE
           </Link>
-          <div className="flex gap-6">
-            <span>Works</span>
-            <Link href="/agency">Agency</Link>
+          <div className="flex gap-6 cursor-pointer">
+
+              <AnimatedLink href="/">
+                  Home
+              </AnimatedLink>
+
+              <AnimatedLink href="/agency">
+                  agency
+              </AnimatedLink>
           </div>
         </nav>
 
